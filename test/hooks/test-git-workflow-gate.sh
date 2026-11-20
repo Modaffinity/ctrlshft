@@ -34,6 +34,20 @@ assert_deny "cd ; git push chain" "cd.*chain"
 run_hook "$HOOK" "$(make_pretooluse_json 'git status' "$REPO")"
 assert_allow "bare git status (no cd chain)"
 
+echo "--- Gate: bulk staging ---"
+run_hook "$HOOK" "$(make_pretooluse_json 'git add -A' "$REPO")"
+assert_deny "git add -A" "named paths"
+run_hook "$HOOK" "$(make_pretooluse_json 'git add --all' "$REPO")"
+assert_deny "git add --all" "named paths"
+run_hook "$HOOK" "$(make_pretooluse_json 'git add .' "$REPO")"
+assert_deny "git add ." "named paths"
+run_hook "$HOOK" "$(make_pretooluse_json 'git add . && git status' "$REPO")"
+assert_deny "git add . chained" "named paths"
+run_hook "$HOOK" "$(make_pretooluse_json 'git add src/a.py ./b.py' "$REPO")"
+assert_allow "git add of named paths, one starting ./"
+run_hook "$HOOK" "$(make_pretooluse_json 'git add -p src/a.py' "$REPO")"
+assert_allow "git add -p of a named path"
+
 # ============================================================
 # GATE 1: commit to protected branch + conventional message
 # ============================================================
