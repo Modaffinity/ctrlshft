@@ -463,6 +463,10 @@ BEGIN {
         fi
     fi
 fi
+# git add -A / --all / . stages every surface's uncommitted work into one commit; stage named paths.
+if echo "$COMMAND" | grep -qE "${CMD_GIT}${GIT_OPTS}[[:space:]]+add([[:space:]]+[^;&|]*)?[[:space:]](-A|--all|\\.)([[:space:]]|$|[;&|])"; then
+    _deny "🚫 git add -A / git add . stages every surface's uncommitted work. Stage named paths only: git add <path> <path>."
+fi
 if echo "$COMMAND" | grep -qE "${CMD_GIT}${GIT_OPTS}[[:space:]]+(checkout|switch)[[:space:]]"; then
     # Mask creation/restore forms so they don't count as bare switches.
     # A chained command like `git checkout -b tmp && git switch main` must still
@@ -480,7 +484,7 @@ if echo "$COMMAND" | grep -qE "${CMD_GIT}${GIT_OPTS}[[:space:]]+(checkout|switch
         if [[ -n "$(git status --porcelain 2>/dev/null)" ]]; then
             # Allow if only untracked files (no modified/staged)
             if git status --porcelain 2>/dev/null | grep -qE '^[^?]'; then
-                _deny "🚫 Working tree has uncommitted changes. Commit or stash before switching branches."
+                _deny "🚫 Working tree has uncommitted changes. Commit before switching branches, or use a worktree."
             fi
         fi
     fi
@@ -524,9 +528,9 @@ if echo "$COMMAND" | grep -qE "${CMD_GIT}${GIT_OPTS}[[:space:]]+reset([[:space:]
                 break
             done
             if [[ -z "$reset_target" || "$reset_target" == "HEAD" || "$reset_target" == "@" ]]; then
-                _defer_warn "⚠️ git reset --hard HEAD discards all uncommitted changes. Consider git stash if you might need them later."
+                _defer_warn "⚠️ git reset --hard HEAD discards all uncommitted changes. Copy out anything you still need first."
             else
-                _deny "🚫 git reset --hard (to a non-HEAD target) rewrites history irreversibly. Use git stash or git reset --soft instead."
+                _deny "🚫 git reset --hard (to a non-HEAD target) rewrites history irreversibly. Use git reset --soft instead."
             fi
         done <<< "$ALL_RESET_SEGS"
     fi
