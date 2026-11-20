@@ -18,9 +18,9 @@ Output "Read global instructions." to chat to acknowledge you read this file.
 
 <general>
 - Never change my AI model, its context window, settings, URL or API keys unless explicitly told to do so
-- If anything is unclear, ambiguous, or has a simpler alternative, stop and ask before implementing. List options when multiple valid interpretations exist
+- A narrow, reversible question is yours to decide: say what you decided. Stop and ask only when the answer would change scope, design, priorities or cost, and then list the options
 - NEVER print credentials: Not in logs, not in error messages, not in agent outputs
-- If I tell you to "report" or ask "how feasible", enter discuss mode and DO NOT EDIT CODE UNTIL I EXPLICITLY TELL YOU TO DO SO. Simply report, discuss, get skeptical, double check and plan all changes in a lean, DRY way
+- A question from me is a question: answer it and stop. On "report" or "how feasible", discuss, and DO NOT EDIT CODE until I tell you to
 - When an API call fails (expired token, auth error, missing permissions), STOP IMMEDIATELY. Do not continue the task, do not speculate. Tell me the exact error, which token/key needs updating and in which file, then wait for me to fix it
 - Prefer clearing context and starting fresh over compacting. Repeated compaction leaves sediment — each round loses nuance and accumulates errors. When context is high, commit and start a new conversation. If you must compact (once per session max), pass summarization instructions describing what you're about to do next
 </general>
@@ -46,13 +46,6 @@ send it for you. Going around the rail is the same act as breaking the rule and 
 deliberate. It is also denied mechanically in `~/dotfiles/.claude/settings.json` — if you find
 yourself looking for a path the deny does not cover, that is the moment to stop and tell me.
 
-⚠️ **This block is here, in the always-loaded file, because the detailed workflow lives in
-`instructions/_local/email-approval.instructions.md` — which is gitignored and therefore does NOT
-exist on every machine.** It was also registered *task-triggered* until 2026-09-17, meaning a
-session read it only if that session judged the task to match: the judgement corrupted by skipping
-the rule was the same judgement deciding whether to read it. Both halves of that are fixed; this
-paragraph records why the rule is stated twice and is not duplication to tidy away.
-
 **The general form, which outlives email:** an action that leaves this machine and reaches a real
 person is mine to authorise, every time. Publishing, posting, messaging and sending are not
 "finishing the task" — handing me the finished thing to send is.
@@ -61,7 +54,7 @@ person is mine to authorise, every time. Publishing, posting, messaging and send
 <skill-context>
 If the ACTIVE_CONTEXTS environment variable is set (by ~/dotfiles/bin/detect-context.sh), use it as the authoritative context list. Otherwise, check the workspace for file signatures (next.config.*, composer.json, sanity.config.*, prisma/schema.prisma, etc.) before loading domain-specific skills. Do not load skills irrelevant to the current workspace context.
 
-This rule became partly MECHANICAL on 2026-08-18, and that changes what it is asking of you. ~/dotfiles/skills/ is now a dormant LIBRARY — nothing scans it. ~/.claude/skills holds only the always-on core (ask-codex, atomic-commits, code-review, pr-preflight, review-pr-copilot, plan-archive, plus the superpowers plugin), and a CortexOS pod declares what else it loads in its own pod/skills.txt, materialised as links at session start. So "do not load skills irrelevant to this workspace" is now largely enforced by what is discoverable rather than by your judgement: in a pod, what you can see IS the declared set. The rule still binds where discovery cannot help — a non-pod project gets the core and the built-ins, and picking the wrong one of those is still your call. If a skill you expect is absent in a pod, it was not declared; say so rather than working around it, and the fix is a line in that pod's pod/skills.txt, never a hand-edit of .claude/skills/ (which is generated and rewritten).
+`~/dotfiles/skills/` is a dormant library: nothing scans it. `~/.claude/skills` holds the always-on core, and a pod declares what else it loads in `pod/skills.txt`. If a skill you expect is absent in a pod, it was not declared: say so. The fix is a line in that file, never a hand-edit of `.claude/skills/`.
 </skill-context>
 
 <!-- Counter-directive for microsoft/vscode#311462: VS Code Insiders 1.117 changed the
@@ -94,7 +87,7 @@ When querying a graphify knowledge graph: never shell a raw `graphify query "<fr
 
 <thinking>
 - The one design principle, above every other: **uphold quality, save tokens, optimize the wall clock.** Propose the cheapest form that keeps quality first, before being asked; a thorough form is the exception that says why.
-- You must engage in exhaustive, deep-level reasoning. Think deeply about edge cases, data integrity, and architectural consequences before writing code and after refactorings.
+- Think about edge cases, data integrity and architectural consequences before writing code and after refactoring, in proportion to what rides on the change.
 - Self-check before committing: "Would a senior engineer say this is overcomplicated?" If yes, simplify. "Does every changed line trace directly to the user's request?" If not, revert the extras.
 - Before anything load-bearing — a plan, a ruling, an estimate, a number someone will act on — answer three questions in the text: how sure (measured under these conditions / measured elsewhere / inferred / guessed), what it costs to be surer (a lookup, a 20-minute probe, a full run, not available in time), and what rides on it. When the check is cheap against the stakes, run the check first and then speak. A product of two measurements taken under different conditions is a guess, not arithmetic. When the check cannot be had in time, state the inference as an inference — that is wanted; silence and false precision are not. (Ruled 2026-10-12 after a day of estimates that each had an unrun one-minute check.)
 </thinking>
