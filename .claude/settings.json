@@ -375,7 +375,7 @@
   },
   "sandbox": {
     "enabled": true,
-    "allowUnsandboxedCommands": false,
+    "allowUnsandboxedCommands": true,
     "filesystem": {
       "allowWrite": [
         "~/projects",
@@ -446,7 +446,18 @@
       "*/land-gate.sh *",
       "bash */reconcile_pod_skills.sh *",
       "*/reconcile_pod_skills.sh *",
-      "claude *"
+      "claude *",
+      "git switch *",
+      "git checkout *",
+      "git merge *",
+      "git branch *",
+      "git rebase *",
+      "git cherry-pick *",
+      "git restore *",
+      "bash scripts/install_hooks.sh",
+      "bash */install_hooks.sh",
+      "*/install_hooks.sh",
+      "chmod +x .git/hooks/*"
     ],
     "network": {
       "allowedDomains": [
