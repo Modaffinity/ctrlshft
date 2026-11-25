@@ -375,7 +375,7 @@
   },
   "sandbox": {
     "enabled": true,
-    "allowUnsandboxedCommands": true,
+    "allowUnsandboxedCommands": false,
     "filesystem": {
       "allowWrite": [
         "~/projects",
