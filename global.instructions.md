@@ -22,7 +22,7 @@ Output "Read global instructions." to chat to acknowledge you read this file.
 - NEVER print credentials: Not in logs, not in error messages, not in agent outputs
 - A question from me is a question: answer it and stop. On "report" or "how feasible", discuss, and DO NOT EDIT CODE until I tell you to
 - When an API call fails (expired token, auth error, missing permissions), STOP IMMEDIATELY. Do not continue the task, do not speculate. Tell me the exact error, which token/key needs updating and in which file, then wait for me to fix it
-- Prefer clearing context and starting fresh over compacting. Repeated compaction leaves sediment — each round loses nuance and accumulates errors. When context is high, commit and start a new conversation. If you must compact (once per session max), pass summarization instructions describing what you're about to do next
+- Context follows OpenAI's Codex practice (ruled 2026-11-24): compact at about 245k (90 % of a 272k budget), never mid-task, at most twice a session; after the second, commit and start a fresh session at the next boundary. Each compaction loses nuance, so pass summarization instructions describing what you're about to do next
 </general>
 
 <outbound-email>
