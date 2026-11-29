@@ -10,7 +10,7 @@ description: "Universal agent rules — source of truth, safety constraints and 
 ~/.claude/, ~/.copilot/, and ~/.agents/ are consumer targets, not sources.
 NEVER edit files directly in ~/.claude/, ~/.copilot/, or ~/.agents/.
 ALL changes must be made in ~/dotfiles/ and propagated via bootstrap.sh.
-If a consumer path is not a symlink (or verified Windows fallback copy) from ~/dotfiles/, treat that as broken state and repair it.
+If a consumer path is not a symlink (or verified Windows fallback copy) from ~/dotfiles/, treat that as broken state and repair it — except `~/.claude/settings.json`, which bootstrap.sh merges on purpose, so it keeps the runtime keys (model, plugins) Claude Code writes there.
 Public shared skills belong in ~/dotfiles/skills/. Private machine/client skills belong in ~/dotfiles/skills/_local/ (gitignored).
 </source-of-truth>
 
